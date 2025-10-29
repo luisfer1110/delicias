@@ -6,8 +6,10 @@ import * as yaml from 'js-yaml';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  // Permitir configurar orígenes desde variables de entorno en producción
+  const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(',').map(o => o.trim()).filter(Boolean);
   app.enableCors({
-    origin: '*',
+    origin: allowedOrigins && allowedOrigins.length > 0 ? allowedOrigins : '*',
     credentials: true,
   });
 

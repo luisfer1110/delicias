@@ -143,14 +143,14 @@ npm run build   # genera dist/
 
 - Crea otra App Node para el frontend:
   - Application Root: `frontend`
-  - Startup file: `.next/standalone/server.js` (alternativa: `node_modules/next/dist/bin/next`, pero lo recomendado es usar `next start`)
+  - Startup file: `server.js` (incluido en el repo para cPanel/Passenger)
 - En el Terminal de cPanel:
 
 ```bash
 cd frontend
 npm install
-npm run build
-npm run start   # cPanel/Passenger asignará el PORT automáticamente
+ npm run build
+ npm run start:server   # cPanel/Passenger asignará el PORT automáticamente
 ```
 
 - Asegúrate de que `NEXT_PUBLIC_API_BASE_URL` apunte al dominio del backend. Los rewrites de `next.config.ts` redirigen `/api/*` y `/uploads/*` hacia ese backend.
